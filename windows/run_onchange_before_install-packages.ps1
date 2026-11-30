@@ -15,6 +15,8 @@ $packages = @(
     # nvim の snacks picker が使う。
     'BurntSushi.ripgrep.MSVC'
     'sharkdp.fd'
+    # nvim の yazi.nvim が使う。
+    'sxyazi.yazi'
 )
 
 # プロファイルが読み込む PowerShell モジュール。

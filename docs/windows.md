@@ -17,8 +17,12 @@ macOS・Linux・WSLはこれまで通りNixが管理し、chezmoiは使わない
 | `%LOCALAPPDATA%\lazygit\config.yml` | `windows/AppData/Local/lazygit/config.yml` |
 | `%AppData%\rex\init.lua` | `nix/home-manager/programs/rex/init.lua`をそのまま取り込む。Nixと同じキーバインド |
 | `%LOCALAPPDATA%\nvim` | このリポジトリの`.config/nvim`へのシンボリックリンク |
+| `%AppData%\yazi\config\yazi.toml` | `windows/AppData/Roaming/yazi/config/yazi.toml` |
 | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` | PowerShell 7の既定プロファイル |
 | `~\Documents\PowerShell\profile.work.ps1` | 仕事用PCにだけ配る。cygwin・MSBuildのPATH、`curl`のラッパー、`vmproxy`系の関数 |
+
+yaziはWindowsのプリセットがテキストをVS Codeで開くため、nvimで開くよう`edit`のopenerを
+差し替えている。yazi自体はnvimのyazi.nvimが使うのでwingetで入れる。
 
 ## 初回セットアップ
 

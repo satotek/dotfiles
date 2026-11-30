@@ -1,0 +1,7 @@
+# yazi の Windows プリセットは edit を VS Code（code）で開く。Linux と同じく nvim にする。
+# [opener] の配列はユーザー設定で丸ごと置き換わるため、プリセットの unix 側もここに残す。
+[opener]
+edit = [
+	{ run = "${EDITOR:-vi} %s", desc = "$EDITOR",      for = "unix",    block = true },
+	{ run = "nvim %s",          desc = "nvim",         for = "windows", block = true },
+]
