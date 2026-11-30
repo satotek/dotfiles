@@ -17,6 +17,13 @@ $packages = @(
     'sharkdp.fd'
     # nvim の yazi.nvim が使う。
     'sxyazi.yazi'
+    # yazi の任意依存（動画・書庫・JSON・PDF のプレビュー）。
+    'Gyan.FFmpeg'
+    '7zip.7zip'
+    'jqlang.jq'
+    'oschwartz10612.Poppler'
+    # フォント・HEIC・JPEG XL のプレビュー。
+    'ImageMagick.ImageMagick'
 )
 
 # プロファイルが読み込む PowerShell モジュール。

@@ -13,6 +13,18 @@ Set-Alias -Name vi  -Value nvim
 Set-Alias -Name vim -Value nvim
 Set-Alias -Name lg  -Value lazygit
 $env:EDITOR = 'nvim'
+$env:VISUAL = 'nvim'
+
+# yazi は Windows に file(1) が無いため、Git for Windows 同梱のものを使う。
+# 既に YAZI_FILE_ONE が設定されている PC では、そちらを尊重する。
+$git = Get-Command git -ErrorAction SilentlyContinue
+if (-not $env:YAZI_FILE_ONE -and $git) {
+    $gitFile = Join-Path (Split-Path $git.Source -Parent) '..\usr\bin\file.exe'
+    if (Test-Path -LiteralPath $gitFile) {
+        $env:YAZI_FILE_ONE = (Resolve-Path -LiteralPath $gitFile).Path
+    }
+}
+Remove-Variable git -ErrorAction SilentlyContinue
 
 # -------------------------------
 # PSReadLine / Completion

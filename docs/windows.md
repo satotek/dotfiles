@@ -22,7 +22,8 @@ macOS・Linux・WSLはこれまで通りNixが管理し、chezmoiは使わない
 | `~\Documents\PowerShell\profile.work.ps1` | 仕事用PCにだけ配る。cygwin・MSBuildのPATH、`curl`のラッパー、`vmproxy`系の関数 |
 
 yaziはWindowsのプリセットがテキストをVS Codeで開くため、nvimで開くよう`edit`のopenerを
-差し替えている。yazi自体はnvimのyazi.nvimが使うのでwingetで入れる。
+差し替えている。yazi自体はnvimのyazi.nvimが使うのでwingetで入れる。yaziはWindowsに
+`file(1)`が無いため、プロファイルでGit for Windows同梱の`file.exe`を`YAZI_FILE_ONE`に設定する。
 
 ## 初回セットアップ
 
