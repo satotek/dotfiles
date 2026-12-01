@@ -56,7 +56,6 @@ in
     ../programs/eza.nix
     ../programs/gh.nix
     ../programs/herdr.nix
-    ../programs/hunk.nix
     ../programs/nix-your-shell.nix
     ../programs/rex.nix
     ../programs/ripgrep.nix
