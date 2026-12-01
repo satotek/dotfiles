@@ -83,7 +83,6 @@ in
       "flutter"
       "orbstack" # Docker Desktop の代替
       "utm"
-      "vysor" # Android 端末の画面ミラーリング
       "wireshark-app"
 
       # ウィンドウ・入力

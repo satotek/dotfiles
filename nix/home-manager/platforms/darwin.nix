@@ -56,6 +56,9 @@ in
     # Android SDK の avdmanager は JAVA_HOME か PATH の java を使う。
     # Android Studio 同梱の JBR は PATH に出ないため、CLI 用の JDK を入れる。
     pkgs.zulu21
+    # Vysor の代わり。cask にせず Nix に置くのは、版を flake.lock で決め、
+    # ラッパーが同梱の adb を PATH の先頭に置くので Studio の外から起動しても繋がるため。
+    pkgs.scrcpy
   ];
 
   home.sessionVariables = {
