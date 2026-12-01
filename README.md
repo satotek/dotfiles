@@ -3,13 +3,13 @@
 macOS・Linux・WSLで、いつもの開発環境を再現する。
 
 Nix Flakes・nix-darwin・Home Managerで管理する個人用dotfilesです。
-シェル、Neovim、開発ツール、AIエージェントをまとめて管理し、
-macOSのシステム設定とホーム環境は独立して更新できます。
+シェル、Neovim、開発ツール、AIエージェントをまとめて管理します。
+macOSではシステム設定とホーム環境を一度に適用します。
 
 | 環境 | 管理するもの | 適用コマンド |
 |---|---|---|
-| macOS / Linux / WSL | シェル・エディター・CLI・AIエージェント | `nix-switch` |
-| macOSのみ | Homebrewのアプリ・フォント・OS設定 | `darwin-switch` |
+| macOS | シェル・エディター・CLI・AIエージェント・Homebrew・OS設定 | `nix-switch` |
+| Linux / WSL | シェル・エディター・CLI・AIエージェント | `nix-switch` |
 
 [セットアップ](#セットアップ) · [日常の操作](#日常の操作) ·
 [設定を変更する](#設定を変更する) · [ドキュメント](#ドキュメント)
@@ -76,7 +76,6 @@ Home Managerの構成名は次から選びます。
 
 | 構成名 | プラットフォーム | 用途 |
 |---|---|---|
-| `nosuke@nosuke-M5-MBP` | `aarch64-darwin` | macOS |
 | `nosuke@linux-x86_64` | `x86_64-linux` | 汎用Linux |
 | `nosuke@linux-aarch64` | `aarch64-linux` | 汎用Linux |
 | `nosuke@nosuke-windows` | `x86_64-linux` | WSL |
@@ -85,21 +84,19 @@ Home Managerの構成名は次から選びます。
 | `azureuser@linux-aarch64` | `aarch64-linux` | Azure / 汎用Linux |
 | `azureuser@gem-ai` | `x86_64-linux` | `gem-ai` |
 
-macOSのシステム構成は`darwinConfigurations.nosuke-M5-MBP`です。
-すべての出力は`nix flake show`で確認できます。
+macOSは`darwinConfigurations.nosuke-M5-MBP`です。ホームもこの中で適用するので、
+`homeConfigurations`には出しません。すべての出力は`nix flake show`で確認できます。
 
 ### 3. 初回適用
 
-**macOS** — システム層を適用してからホーム環境を適用します。
-HomebrewアプリやmacOSの既定値も変更されるため、先に`nix/nix-darwin/`を確認してください。
+**macOS** — システムとホームを一度に適用します。
+HomebrewアプリやmacOSの既定値も変わるため、先に`nix/nix-darwin/`を確認してください。
 Homebrew本体はnix-homebrewが導入するので、事前のインストールは不要です。
+`nix-switch`は初回適用のあとで入るので、最初の一回はこのコマンドです。
 
 ```bash
 sudo nix run nix-darwin/master#darwin-rebuild -- \
   switch --flake "path:$PWD#nosuke-M5-MBP"
-
-nix run home-manager/master -- \
-  switch -b backup --flake "path:$PWD#nosuke@nosuke-M5-MBP"
 ```
 
 **Linux / WSL** — `<home-configuration>`を上の構成名に置き換えます。
@@ -147,13 +144,8 @@ git pull
 nix-switch
 ```
 
-| 変更したもの | 実行するコマンド |
-|---|---|
-| シェル、CLI、Neovim、エージェントなど | `nix-switch` |
-| Homebrewのformula・cask、フォント、macOS設定 | `darwin-switch`（sudo は nh が内部で要求） |
-| 両方 | `darwin-switch`の後に`nix-switch` |
-
-`nix-switch`は現在のユーザー名とホスト名から構成を選びます。
+macOSの`nix-switch`はシステムとホームの両方を適用し、有効化のときだけTouch IDを求めます。
+Linux / WSLではホームだけを適用し、sudoは要りません。ユーザー名とホスト名から構成を選びます。
 ホスト名が構成名と一致しない環境では、対象を明示して適用してください。
 
 ```bash
@@ -172,15 +164,13 @@ home-manager switch --flake 'path:/home/azureuser/dotfiles#azureuser@linux-x86_6
                  ┌──────────────┴──────────────┐
                  │                             │
         darwinConfigurations             homeConfigurations
-           (macOSのみ)                    (macOS / Linux)
+           (macOSのみ)                    (Linux / WSL)
                  │                             │
-        nix/nix-darwin/                 nix/home-manager/
+     nix-darwin + Home Manager          standalone Home Manager
+     Homebrew / OS設定 / ホーム          シェル / エディター / CLI
                  │                             │
-   Homebrew / フォント /            シェル / エディター / CLI /
-   macOSの既定値 / sudo認証        エージェント / リポジトリ内の設定
-                 │                             │
-          darwin-switch                    nix-switch
-        必要時 sudo (nh)                    sudo不要
+              nix-switch                    nix-switch
+         有効化だけ Touch ID                sudo不要
 ```
 
 macOS の Nix 本体・デーモン・キャッシュ設定は nix-darwin が管理します。
@@ -219,12 +209,12 @@ mpv・IINA・SVPのように連携して使うものは`homebrew-video.nix`に�
   リリースのタグに固定し、サードパーティのtapもflake inputで固定します。
   `brew tap`で宣言にないtapは追加できません。
 - **宣言にないパッケージ** — `onActivation.cleanup = "uninstall"`なので、宣言にない
-  formula・caskは`darwin-switch`時にアンインストールします。残したいものは先に宣言へ
+  formula・caskは`nix-switch`時にアンインストールします。残したいものは先に宣言へ
   追加してください。caskの関連設定・データを削除する`zap`は使いません。
 - **Nixとcaskの使い分け** — 版を`flake.lock`で決めたいアプリはNixで入れ、アプリ自身の
   自動更新を切ります（Ghosttyなど）。アプリが自分で更新するものはcaskにします。
 - **更新** — formulaと自動更新のないcaskは`brew upgrade`で上げます。brew本体を上げるときは
-  `brew-src`のタグを書き換え、`nix flake update brew-src`の後に`darwin-switch`します。
+  `brew-src`のタグを書き換え、`nix flake update brew-src`の後に`nix-switch`します。
 - **Xcode** — NixにもHomebrewにも載せず、`xcodes`で導入と切り替えを行います。
 
 ### ローカルだけで管理するファイル
@@ -430,7 +420,7 @@ Home Managerのパッケージは用途別のプリセットに分け、プリ�
 
 | ホスト | ロール |
 |---|---|
-| macOS（`nosuke@nosuke-M5-MBP`） | `base`、`dev`、`rust`、`ai`、`secrets` |
+| macOS（`darwinConfigurations.nosuke-M5-MBP`） | `base`、`dev`、`rust`、`ai`、`secrets` |
 | `nosuke@*`（Linux、WSL） | `base`、`dev`、`rust`、`ai`、`secrets` |
 | `azureuser@*`（Azure VM） | `base`、`dev`、`ai`、`secrets` |
 | `stko23@stko23-windows`（業務用WSL） | `base`、`dev`、`rust` |

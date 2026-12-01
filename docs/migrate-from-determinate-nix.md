@@ -49,7 +49,7 @@ ls -l /nix/receipt.json 2>/dev/null
 ### macOS
 
 > [!IMPORTANT]
-> Determinate が稼働している macOS 環境では、**絶対にそのまま `darwin-switch` を実行しないでください**。デーモンや `/nix` の APFS ボリュームマウントの管理競合が発生します。
+> Determinate が稼働している macOS 環境では、**絶対にそのまま `nix-switch` を実行しないでください**。macOS の `nix-switch` は nix-darwin を適用し、デーモンや `/nix` の APFS ボリュームマウントの管理競合が発生します。
 
 1. **Determinate Nix のアンインストール**:
    公式のアンインストーラーを実行します。
@@ -91,9 +91,9 @@ ls -l /nix/receipt.json 2>/dev/null
 
 - [ ] **デーモン状態**: 通常 Nix の本体とデーモン（`nix-daemon`）が正常に稼働し、Determinate 関連サービスが残っていないこと。
 - [ ] **キャッシュ取得**: `satotek.cachix.org` および `cache.numtide.com` からバイナリキャッシュが取得でき、署名検証に成功すること。
-- [ ] **レイヤー適用**: `nix-switch`（macOS では `darwin-switch`）がエラーなく完了すること。
+- [ ] **構成の適用**: `nix-switch` がエラーなく完了すること。macOS ではシステムとホームの両方が入る。
 - [ ] **定期 GC**: `nh clean` による世代整理ジョブが意図通り設定されていること（重複した別 GC ジョブがないこと）。
 - [ ] **マシン再起動**: 再起動後もデーモンが正常起動し、`/nix` が正しくマウントされること。
 
 > [!NOTE]
-> `nix-switch` はホーム環境を切り替えるコマンドであり、Nix 本体の構成やデーモンを切り替えるものではありません。リポジトリ側の更新と各実機の Nix インストール移行は独立した作業です。
+> Linux / WSL の `nix-switch` はホーム環境だけを切り替え、Nix 本体やデーモンは変えません。macOS の `nix-switch` は nix-darwin ごと適用するので、Nix のインストール移行が終わるまでは実行しないでください。リポジトリ側の更新と各実機の Nix インストール移行は独立した作業です。

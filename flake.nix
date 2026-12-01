@@ -238,34 +238,18 @@
           home-azureuser-linux-aarch64 = self.homeConfigurations."azureuser@linux-aarch64".activationPackage;
         }
         // nixpkgs.lib.optionalAttrs (system == darwinSystem) {
-          home-nosuke-darwin =
-            self.homeConfigurations."${darwinUsername}@${darwinHostname}".activationPackage;
+          # ホームは darwin の中なので、システム出力をビルドすれば両方を検証できる。
           darwin-nosuke = self.darwinConfigurations.${darwinHostname}.system;
         }
       );
 
+      # macOS のホームは darwinConfigurations の Home Manager モジュール。
+      # 同じモジュールを standalone の homeConfigurations にも出すと二重管理になる。
       darwinConfigurations.${darwinHostname} = import ./nix/hosts/darwin {
         inherit inputs self;
         username = darwinUsername;
         hostname = darwinHostname;
         system = darwinSystem;
-      };
-
-      homeConfigurations."${darwinUsername}@${darwinHostname}" = mkHomeConfiguration {
-        system = darwinSystem;
-        userName = darwinUsername;
-        homeDirectory = "/Users/${darwinUsername}";
-        hostname = darwinHostname;
-        extraModules = [
-          ./nix/home-manager/platforms/darwin.nix
-        ]
-        ++ (import ./nix/home-manager/roles.nix).select [
-          "base"
-          "dev"
-          "rust"
-          "ai"
-          "secrets"
-        ];
       };
 
       homeConfigurations."nosuke@linux-x86_64" = mkHomeConfiguration linuxNosukeX86_64;
