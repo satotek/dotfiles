@@ -11,9 +11,38 @@ let
   tailscaleCli = pkgs.writeShellScriptBin "tailscale" ''
     exec ${pkgs.tailscale}/bin/tailscale --socket="${socket}" "$@"
   '';
+
+  # T3 Code は loopback にしか listen しないので、tailnet へは Serve で出す。
+  # 443 は sshd が使っているため専用ポートにする。設定は tailscaled 側にも残るが、
+  # VM を作り直すと消えるので、起動のたびに入れ直す。
+  serveT3 = pkgs.writeShellScript "tailscale-serve-t3" ''
+    for _ in 1 2 3 4 5; do
+      if ${tailscaleCli}/bin/tailscale serve --bg --https=7443 3773; then
+        exit 0
+      fi
+      sleep 2
+    done
+    exit 1
+  '';
 in
 {
   home.packages = [ tailscaleCli ];
+
+  systemd.user.services.tailscale-serve-t3 = {
+    Unit = {
+      Description = "Expose T3 Code on the tailnet via Tailscale Serve";
+      After = [ "tailscaled.service" ];
+      Wants = [ "tailscaled.service" ];
+    };
+
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = serveT3;
+    };
+
+    Install.WantedBy = [ "default.target" ];
+  };
 
   # 初回だけ `tailscale up` でブラウザから承認する。ノードの鍵は statedir に残るので、
   # 以後は起動するだけでつながる。

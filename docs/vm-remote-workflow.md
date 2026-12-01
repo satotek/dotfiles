@@ -130,6 +130,9 @@ VM 側で `portless` 等のサブドメインルーティング（例: `a.localh
 2. **SSH ポートフォワード経由**:
    - `vmfwd 3773` を実行して `localhost:3773` を手元に引き込む。
    - 手元の T3 Code クライアントからローカルサーバーとして接続する。
+3. **Tailscale Serve 経由**:
+   - tailnet 内なら `https://gem-ai.tailf27668.ts.net:7443/` で開ける。
+   - 443 は sshd が使っているため、T3 は専用の 7443 に出している。設定は `tailscale.nix` の oneshot で入れる。
 
 ---
 
