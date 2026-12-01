@@ -33,15 +33,6 @@ let
       sopsFile = agentsSopsFile;
       target = "${config.home.homeDirectory}/.config/opencode/secrets/opencode-go.key";
     }
-    # dsh は .credentials.yaml、プロセス環境、$DSH_HOME/.env の順に探す。.env なら
-    # T3 から起動しても端末から起動しても読まれる。キーは opencode と共有し、
-    # ローテート先を増やさないよう sops の同じキーから env 変数として追記する。
-    {
-      key = "opencode_go_api_key";
-      envVar = "OPENCODE_GO_API_KEY";
-      sopsFile = agentsSopsFile;
-      target = "${config.home.homeDirectory}/.dsh/.env";
-    }
     # T3 Code は OpenCode Go の usage limits を取るときだけキーを自分で探し、
     # auth.json・opencode.db・環境変数の順に見る。opencode.jsonc の {file:...}
     # は読まないので、同じ sops キーから env としても配る。
@@ -170,15 +161,13 @@ in
       # 再契約するときは agentSecrets に戻し、この削除も外す。
       ${pkgs.coreutils}/bin/rm -f \
         ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode/secrets/commandcode.key"} \
-        ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode/secrets/.sops-commandcode.key.stamp"} \
-        ${lib.escapeShellArg "${config.home.homeDirectory}/.dsh/.sops-CMD_API_KEY.stamp"}
-      dsh_env=${lib.escapeShellArg "${config.home.homeDirectory}/.dsh/.env"}
-      if [ -f "$dsh_env" ]; then
-        tmp="$(${pkgs.coreutils}/bin/mktemp "$(${pkgs.coreutils}/bin/dirname "$dsh_env")/.sops.XXXXXX")"
-        ${pkgs.gnugrep}/bin/grep -v '^CMD_API_KEY=' "$dsh_env" > "$tmp" || true
-        ${pkgs.coreutils}/bin/chmod 0600 "$tmp"
-        ${pkgs.coreutils}/bin/mv -f "$tmp" "$dsh_env"
-      fi
+        ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode/secrets/.sops-commandcode.key.stamp"}
+
+      # dsh を外したので、配っていた env と生成物も残さない。
+      ${pkgs.coreutils}/bin/rm -f \
+        ${lib.escapeShellArg "${config.home.homeDirectory}/.dsh/.env"} \
+        ${lib.escapeShellArg "${config.home.homeDirectory}/.dsh/.sops-OPENCODE_GO_API_KEY.stamp"} \
+        ${lib.escapeShellArg "${config.home.homeDirectory}/.dsh/cordis.patch.yml"}
     '';
   };
 }

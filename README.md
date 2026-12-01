@@ -252,11 +252,9 @@ gcloud auth application-default set-quota-project nosuke-net
 | `secrets/agents.yaml` | `~/.config/opencode/secrets/deepseek.key` | 全環境 |
 | `secrets/agents.yaml` | `~/.config/opencode/secrets/google.key` | 全環境 |
 | `secrets/agents.yaml` | `~/.config/opencode/secrets/opencode-go.key` | 全環境 |
-| `secrets/agents.yaml` | `~/.dsh/.env` | 全環境 |
 | `secrets/agents.yaml` | `~/.config/t3code/opencode.env` | 全環境 |
 | `secrets/cloudflare.yaml` | `~/.config/cloudflare/cloudflare-infra.env` | macOSのみ |
 
-dsh の `.env` には、OpenCode Go のキーが `OPENCODE_GO_API_KEY` として追記されます。
 `~/.config/opencode/secrets/opencode-go.key` と同じ sops キーから作るので、
 ローテートは `opencode_go_api_key` の1か所だけです。T3 Code は usage limits を
 取るときだけ `OPENCODE_API_KEY` をプロセス環境から読み、`opencode.jsonc` の

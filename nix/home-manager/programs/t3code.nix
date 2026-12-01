@@ -105,25 +105,7 @@ let
             displayName = "Antigravity";
             config.binaryPath = "";
           };
-        }
-      // {
-        # dsh は ACP の local コマンドとして登録する。キーは T3 Code の
-        # 設定画面が生成する acpRegistry の ID に合わせる。
-        acpRegistry_local_acp = {
-          driver = "acpRegistry";
-          displayName = "Deepseek Harness";
-          accentColor = "#4d6bfe";
-          enabled = true;
-          config = {
-            source = "local";
-            commandPath = "${pkgs.llm-agents.dsh}/bin/dsh";
-            commandArgs = [
-              "--profile"
-              "acp"
-            ];
-          };
         };
-      };
   };
 in
 {

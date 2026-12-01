@@ -7,7 +7,6 @@
     ../programs/claude-code.nix
     ../programs/codex.nix
     ../programs/cursor-agent.nix
-    ../programs/dsh.nix
     ../programs/grok.nix
     ../programs/herdr-agent-integrations.nix
     ../programs/herdr-app.nix
