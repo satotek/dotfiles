@@ -38,7 +38,12 @@
 
     Service = {
       # user manager の PATH を継承しないことがあるので、セッションへ渡す PATH を明示する。
-      Environment = [ "PATH=${config.systemd.user.sessionVariables.PATH}" ];
+      Environment = [
+        "PATH=${config.systemd.user.sessionVariables.PATH}"
+        # 製品利用イベントと T3 Connect の接続トレースを止める。
+        "T3CODE_TELEMETRY_ENABLED=false"
+        "T3CODE_OTEL_SDK_DISABLED=1"
+      ];
       # PR の状態は az repos で引く。DevOps の組織は az login と別テナントなので、
       # PAT を渡す。リポジトリ管理外のファイルで、無ければ渡さない。
       EnvironmentFile = [

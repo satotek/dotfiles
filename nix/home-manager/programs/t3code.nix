@@ -10,6 +10,15 @@ let
   # 実行ファイルは下の binaryPath で明示するため、同梱は丸ごと外す。
   t3code = pkgs.llm-agents.t3code.override { providerPackages = [ ]; };
 
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+
+  # 製品利用イベントと T3 Connect の接続トレースを止める。DO_NOT_TRACK も
+  # 効くが、他ツールへ広げず T3 だけを対象にするため専用の変数を使う。
+  telemetryEnv = {
+    T3CODE_TELEMETRY_ENABLED = "false";
+    T3CODE_OTEL_SDK_DISABLED = "1";
+  };
+
   settings = {
     defaultModelSelection = {
       instanceId = "claudeAgent";
@@ -125,5 +134,24 @@ in
     package = t3code;
     mutableUserSettings = true;
     userSettings = settings;
+  };
+
+  # CLI (`t3`) はシェルの環境を継承するので、ここで止める。
+  home.sessionVariables = telemetryEnv;
+
+  # Dock から起動したアプリはシェルの環境変数を継承しない。Orca と同じく、
+  # launchd のユーザー環境にも入れてから起動させる。
+  launchd.agents.t3code-env = lib.mkIf isDarwin {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/bin/sh"
+        "-c"
+        (lib.concatStringsSep "; " (
+          lib.mapAttrsToList (name: value: "/bin/launchctl setenv ${name} ${value}") telemetryEnv
+        ))
+      ];
+      RunAtLoad = true;
+    };
   };
 }
