@@ -38,8 +38,8 @@ jobs:
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
         with:
           extra_nix_config: |
-            extra-substituters = https://cache.numtide.com https://satotek.cachix.org
-            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= satotek.cachix.org-1:/2yz7ZHPnRzW91UqChW6XmRSX2Tq0NrNPjKsIUppRFA=
+            extra-substituters = https://cache.numtide.com https://satotek.cachix.org https://deepseek-harness-nix.cachix.org
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= satotek.cachix.org-1:/2yz7ZHPnRzW91UqChW6XmRSX2Tq0NrNPjKsIUppRFA= deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA=
 
       - name: Update AI agent flake inputs
         run: |
@@ -51,9 +51,11 @@ jobs:
             ast-grep-skill \
             codex-plugin-cc \
             herdr-skill \
+            modern-web-guidance-skill \
             yomiyasu-skill \
             vercel-agent-skills \
-            vercel-skills
+            vercel-skills \
+            deepseek-harness
 
       # 自動マージの安全弁: 更新後の inputs で Linux home 構成が実際にビルドできるか検証。
       # 失敗すればここで止まり PR を作らない（壊れた更新が main に入らない）。
