@@ -118,7 +118,22 @@ VM 側で `portless` 等のサブドメインルーティング（例: `a.localh
 
 ---
 
-## 5. Windows での手順
+## 5. T3 Code サーバー (`gem-ai`) との接続
+
+`azureuser@gem-ai` ホストでは、T3 Code の headless server（ポート `3773`）が Home Manager の `programs.t3code.server` により systemd ユーザーサービスとして稼働している。
+
+手元の Mac（GUI クライアント `t3-code`）から接続する方法は2通りある:
+
+1. **T3 Connect（トンネル）経由**:
+   - 初回に VM 上で `t3 connect` を実行してサインインしておくと、サービス起動時に自動でトンネルリンクが維持される。
+   - 手元の T3 Code アプリから組織の T3 アカウント経由で接続する。
+2. **SSH ポートフォワード経由**:
+   - `vmfwd 3773` を実行して `localhost:3773` を手元に引き込む。
+   - 手元の T3 Code クライアントからローカルサーバーとして接続する。
+
+---
+
+## 6. Windows での手順
 
 | 機能 | macOS | Windows ネイティブ | WSL |
 |---|---|---|---|
@@ -129,7 +144,7 @@ VM 側で `portless` 等のサブドメインルーティング（例: `a.localh
 Windows ネイティブの OpenSSH は接続多重化（ControlMaster）をサポートしていない（[Win32-OpenSSH #1328](https://github.com/PowerShell/Win32-OpenSSH/issues/1328)）。
 そのため、ネイティブ環境では SOCKS 用 SSH プロセスを常駐させる方式を用いるか、WSL を利用する。
 
-### 5-A. ネイティブ PowerShell
+### 6-A. ネイティブ PowerShell
 
 `%USERPROFILE%\.ssh\config` に `Host vm` を設定し（ControlMaster 設定は除く）、PowerShell プロファイル（`$PROFILE`）に以下を定義する。
 
@@ -166,7 +181,7 @@ function vmbrowse {
 `vmproxy` は SOCKS と同じ接続で、VM の squid（`127.0.0.1:3128`、apt で導入済み・localhost のみ許可）も手元の 8118 番に転送する。
 WinHTTP のように SOCKS を扱えないクライアントや PAC からは `http://127.0.0.1:8118` を使う。
 
-### 5-B. WSL
+### 6-B. WSL
 
 WSL（Ubuntu 等）は Linux ネイティブの OpenSSH が稼働するため、macOS と全く同一の ControlMaster 構成が利用できる。
 本リポジトリの WSL 向け構成（`nosuke@nosuke-windows` / `stko23@stko23-windows`）を適用することで、`vmfwd` や `vmproxy` などの関数がそのまま利用可能になる。
