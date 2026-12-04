@@ -3,11 +3,11 @@
     "agent-browser": {
       "flake": false,
       "locked": {
-        "lastModified": 1796272197,
-        "narHash": "sha256-I8cnEpz1Vsqpn3+GfZhW72iUeGs/S9HyNpmRA3FO5bI=",
+        "lastModified": 1796364747,
+        "narHash": "sha256-iLmFJVo736zCfoAKrJtt0kN5AFFrUmmoAmiangfecx4=",
         "owner": "vercel-labs",
         "repo": "agent-browser",
-        "rev": "6b86f23e8e453a7a4cc1a773824f32f628812881",
+        "rev": "d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d",
         "type": "github"
       },
       "original": {
@@ -261,11 +261,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796329380,
-        "narHash": "sha256-1EucZyuO+EhI1OxoDvDJxL9dv7p+XvJdpcUV91kf5D8=",
+        "lastModified": 1796383335,
+        "narHash": "sha256-BKUyURWq3cfBdaL4L/A/iYy6rEbAyzCabeNND4WYFEQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "6a857f7c6d24407ac519eb96cbce9e198db4894b",
+        "rev": "b4395da61243d9e08fbcbca904c1907e5f12142d",
         "type": "github"
       },
       "original": {
@@ -513,11 +513,11 @@
     "vercel-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796282773,
-        "narHash": "sha256-cExRtoVK3OoIO6b/Sual1U69ZlMXe/XhNabgqzpaX/s=",
+        "lastModified": 1796354856,
+        "narHash": "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "48b26c69ffee94fe2208b77230204f5200d76a80",
+        "rev": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
         "type": "github"
       },
       "original": {
