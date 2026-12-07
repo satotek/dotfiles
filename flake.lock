@@ -261,11 +261,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796518044,
-        "narHash": "sha256-OyqZFZYI/NJeA0bCziRJhb6/Ozx7G4W2CzndVd3Icrw=",
+        "lastModified": 1796604418,
+        "narHash": "sha256-1zBbc8D1ZU+CZdwH2yO8e3rYrkAj2EnI3JDThr9qYpU=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "caba1f7d6944fd2b1be09c10bdc03c8a0b9197c2",
+        "rev": "3d1aa2959243879016500dbbb65276a96a1f0155",
         "type": "github"
       },
       "original": {
@@ -513,11 +513,11 @@
     "vercel-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796354856,
-        "narHash": "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=",
+        "lastModified": 1796610965,
+        "narHash": "sha256-ZRg36bc5hAELvgh3Mx5tnGDEsTpOJDTKQK4vxmWPKBw=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+        "rev": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
         "type": "github"
       },
       "original": {
