@@ -60,8 +60,11 @@ in
         overrideGpg = true;
         parseEmoji = true;
         branchLogCmd = "${gitLogFormat} {{branchName}} --";
-        allBranchesLogCmds = [ "${gitLogFormat} --" ];
-        log.showWholeGraph = true;
+        # --all は T3 Code が refs/t3/ に積むターンごとの checkpoint コミットまで拾い、
+        # グラフが埋もれる。ブランチ・リモート・タグだけを対象にする。
+        allBranchesLogCmds = [ "${gitLogFormat} --branches --remotes --tags --" ];
+        # true だとコミット一覧が git log --all になり、同じく checkpoint が並ぶ。
+        log.showWholeGraph = false;
         # config.yml は読み取り専用で lazygit の自動移行が失敗するため、新スキーマで書く。
         diffRenderers = [
           {
