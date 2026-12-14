@@ -157,6 +157,7 @@
       };
       dotfilesPackagesOverlay = final: _prev: {
         chrome-devtools-mcp = final.callPackage ./nix/packages/chrome-devtools-mcp.nix { };
+        t3code-bin = final.callPackage ./nix/packages/t3code-bin.nix { };
       };
       mkPkgs =
         system:

@@ -5,10 +5,10 @@
   ...
 }:
 let
-  # 同梱 provider は llm-agents の別バージョンで、特に OpenCode は v1 なので、
-  # PATH 経由で起動すると v2 が変換したデータベースを読めずに失敗する。
-  # 実行ファイルは下の binaryPath で明示するため、同梱は丸ごと外す。
-  t3code = pkgs.llm-agents.t3code.override { providerPackages = [ ]; };
+  # llm-agents の t3code は 0.1.15 以降 pnpm の lockfile を解決できず 0.1.14 で
+  # 止まっている。上流の自己完結リリースをパッケージ化したものを使い、
+  # macOS の cask と同じ版に揃える。provider は下の binaryPath で明示する。
+  t3code = pkgs.t3code-bin;
 
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
@@ -99,11 +99,12 @@ let
             displayName = "OpenCode";
             config.binaryPath = "${pkgs.llm-agents.opencode2}/bin/opencode2";
           };
-          # 公式の ACP ランタイムは T3 が ~/.t3/tools/... に管理する。
-          # binaryPath を空にして自動検出に任せる（旧設定の wrapper パスを上書きする）。
+          # T3 の自動検出は ~/.t3/tools に managed ランタイムを落とすが、
+          # バージョンを llm-agents で揃え、PATH の自己更新版に負けないよう
+          # Nix 管理の agy を固定する。
           antigravity = {
             displayName = "Antigravity";
-            config.binaryPath = "";
+            config.binaryPath = lib.getExe pkgs.llm-agents.antigravity-cli;
           };
         };
   };
