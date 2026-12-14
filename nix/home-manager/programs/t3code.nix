@@ -30,7 +30,8 @@ let
         }
       ];
     };
-    defaultRuntimeMode = "auto";
+    # 承認待ちで止まらないよう、新規スレッドは最初から full-access で始める。
+    defaultRuntimeMode = "full-access";
 
     # エージェントのバージョンは llm-agents で揃えるので、更新の通知は要らない。
     enableProviderUpdateChecks = false;
