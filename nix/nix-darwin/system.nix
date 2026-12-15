@@ -18,6 +18,12 @@
     self.overlays.default
   ];
 
+  # useUserPackages では home.packages が /etc/profiles/per-user/<user> に張られ、
+  # share はここに挙げた分しか届かない。XcodeGen は起動パスの ../share/xcodegen
+  # から設定プリセットを探すので、無いと PRODUCT_NAME などが空の .xcodeproj を
+  # 警告だけで生成してしまう。
+  environment.pathsToLink = [ "/share/xcodegen" ];
+
   # Nix 本体とデーモン設定はシステム層で管理する。GC は既存の nh ジョブに集約する。
   nix = {
     enable = true;
