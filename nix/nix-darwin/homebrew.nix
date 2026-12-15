@@ -62,9 +62,9 @@ in
 
     casks = [
       # AI
-      "antigravity"
       "chatgpt"
       "claude"
+      "google-gemini" # Google 公式のデスクトップ版。素の gemini は MacPaw の別アプリ
       "grok-bot"
       "handy" # 音声入力（文字起こし）
       # 素の `orca` cask は Plotly の画像エクスポーターなので tap 名で指定する。
