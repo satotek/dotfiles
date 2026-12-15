@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [
     bun
-    nodejs
+    nodejs_26
     oxfmt
     pnpm
     tailwindcss-language-server
