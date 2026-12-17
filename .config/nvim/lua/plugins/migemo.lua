@@ -16,7 +16,7 @@ return {
         callback = function(event)
           -- 末尾の<CR>が自分を呼んで無限に繰り返さないよう、非再帰(remap=false)にする。
           vim.keymap.set("c", "<CR>", [[<C-\>ev:lua.require'config.migemo'.cmdline()<CR><CR>]], {
-            buffer = event.buf,
+            buf = event.buf,
             remap = false,
             desc = "Search Japanese by Romaji",
           })
@@ -26,7 +26,7 @@ return {
         group = group,
         pattern = { "/", "\\?" },
         callback = function(event)
-          pcall(vim.keymap.del, "c", "<CR>", { buffer = event.buf })
+          pcall(vim.keymap.del, "c", "<CR>", { buf = event.buf })
         end,
       })
     end,

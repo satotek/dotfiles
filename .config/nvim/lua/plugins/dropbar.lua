@@ -1,7 +1,7 @@
 ---@type LazySpec
 return {
   "Bekaboo/dropbar.nvim",
-  -- requires Neovim >= 0.10 (you're on 0.12) — uses the native winbar
+  -- requires Neovim >= 0.10 — uses the native winbar
   event = "VeryLazy",
   keys = {
     {

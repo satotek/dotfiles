@@ -43,7 +43,15 @@ map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 
 local function diagnostic_jump(count, severity)
   return function()
-    vim.diagnostic.jump({ count = count * vim.v.count1, severity = severity, float = true })
+    vim.diagnostic.jump({
+      count = count * vim.v.count1,
+      severity = severity,
+      on_jump = function(diagnostic)
+        if diagnostic then
+          vim.diagnostic.open_float()
+        end
+      end,
+    })
   end
 end
 

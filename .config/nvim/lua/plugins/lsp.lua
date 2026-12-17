@@ -32,7 +32,7 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     dependencies = { "b0o/SchemaStore.nvim" },
     config = function()
-      -- Neovim 0.12純正のLSP色情報をインラインの色見本として表示する。
+      -- Neovim純正のLSP色情報をインラインの色見本として表示する。
       vim.lsp.document_color.enable(true, nil, { style = "virtual" })
 
       local capabilities = require("blink.cmp").get_lsp_capabilities()
@@ -84,7 +84,7 @@ return {
         group = vim.api.nvim_create_augroup("dotfiles_lsp_keymaps", { clear = true }),
         callback = function(event)
           local function map(lhs, rhs, desc, mode)
-            vim.keymap.set(mode or "n", lhs, rhs, { buffer = event.buf, silent = true, desc = desc })
+            vim.keymap.set(mode or "n", lhs, rhs, { buf = event.buf, silent = true, desc = desc })
           end
 
           map("K", vim.lsp.buf.hover, "Hover")

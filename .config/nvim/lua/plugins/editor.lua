@@ -38,7 +38,7 @@ return {
       on_attach = function(buffer)
         local gs = require("gitsigns")
         local function map(mode, lhs, rhs, desc)
-          vim.keymap.set(mode, lhs, rhs, { buffer = buffer, desc = desc, silent = true })
+          vim.keymap.set(mode, lhs, rhs, { buf = buffer, desc = desc, silent = true })
         end
 
         map("n", "]h", function()

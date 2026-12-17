@@ -131,7 +131,7 @@ if ok_ui2 then
   vim.o.cmdheight = 0
   ui2.enable({ msg = { targets = "msg" } })
 
-  -- 0.12のLSPは進捗を自分では表示しないので、progressメッセージとして流す。
+  -- LSPは進捗を自分では表示しないので、progressメッセージとして流す。
   -- 同じidで出し直すと上書きされ、進捗が積み重ならない。
   vim.api.nvim_create_autocmd("LspProgress", {
     group = vim.api.nvim_create_augroup("dotfiles_lsp_progress", { clear = true }),
