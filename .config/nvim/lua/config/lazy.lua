@@ -32,6 +32,8 @@ require("lazy").setup({
   performance = {
     rtp = {
       -- disable some rtp plugins
+      -- netrw/netrwPlugin/zipPlugin は 0.12 の名前。0.13 では本体の dir/zip に
+      -- 置き換わったので、それらは有効のまま使う。
       disabled_plugins = {
         "gzip",
         "matchit",
