@@ -18,6 +18,12 @@ let
     mkdir -p $out/Casks
     cp -L ${./homebrew-meltype/Casks/meltype-for-mac.rb} $out/Casks/meltype-for-mac.rb
   '';
+
+  # Screvia も公式 cask が無いため同じ方式で自前 tap を持つ。
+  screviaTap = pkgs.runCommandLocal "homebrew-screvia" { } ''
+    mkdir -p $out/Casks
+    cp -L ${./homebrew-screvia/Casks/screvia.rb} $out/Casks/screvia.rb
+  '';
 in
 {
   imports = [ ./homebrew-video.nix ];
@@ -35,6 +41,7 @@ in
     mutableTaps = false;
     taps = {
       "nosuke/homebrew-meltype" = meltypeTap;
+      "nosuke/homebrew-screvia" = screviaTap;
     };
   };
 
@@ -86,6 +93,7 @@ in
       "jordanbaird-ice" # メニューバーのアイコンを整理・非表示にする
       "karabiner-elements"
       "nosuke/meltype/meltype-for-mac" # 英数キーなしで日英を切り替える IME（上流ビルド）
+      "nosuke/screvia/screvia" # ScreenCaptureKit ベースのスクリーンショット (satotek/screvia)
 
       # ブラウザ
       "firefox"

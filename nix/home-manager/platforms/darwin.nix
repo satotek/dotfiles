@@ -45,6 +45,7 @@ in
     ../programs/mpv.nix
     ../programs/neorex.nix
     ../programs/dupin.nix
+    ../programs/screvia.nix
     ../presets/terminal.nix
   ];
 
