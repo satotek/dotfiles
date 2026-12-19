@@ -38,14 +38,17 @@
       extra-substituters = [
         "https://cache.numtide.com"
         "https://satotek.cachix.org"
+        "https://ryoppippi.cachix.org"
       ];
       extra-trusted-substituters = [
         "https://cache.numtide.com"
         "https://satotek.cachix.org"
+        "https://ryoppippi.cachix.org"
       ];
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         "satotek.cachix.org-1:/2yz7ZHPnRzW91UqChW6XmRSX2Tq0NrNPjKsIUppRFA="
+        "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
       ];
     };
   };

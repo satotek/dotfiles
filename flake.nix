@@ -26,6 +26,11 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # Raycast の代替として試行中のランチャー。本体と HM モジュールを取り込む。
+    # nixpkgs は follows しない。Dupin 自身の lock のままなら公式 cache の
+    # ryoppippi.cachix.org からバイナリを取得でき、follows すると生成物が変わって当たらない。
+    dupin.url = "github:dupinapp/dupin";
+
     # Rex 公式の prebuilt flake。stable はまだリリースが無いので preview を追う。
     # lock にはリリースごとの固定 URL が記録される。
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";

@@ -44,6 +44,7 @@ in
     ../programs/karabiner.nix
     ../programs/mpv.nix
     ../programs/neorex.nix
+    ../programs/dupin.nix
     ../presets/terminal.nix
   ];
 
