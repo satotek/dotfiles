@@ -12,8 +12,8 @@
       tilesize = 46;
       magnification = true;
       largesize = 69; # マウスオーバー時の拡大サイズ
-      # AeroSpace がウィンドウを画面外へ退避すると Mission Control が縮小表示になる。
-      # アプリ単位でまとめると回避できる。
+      # OmniWM のスクロールストリップで画面外に退避したウィンドウが Mission Control で
+      # 縮小表示になるのを避けるため、アプリ単位でまとめる。
       expose-group-apps = true;
       # ホットコーナー: 左下でデスクトップ。右上は既定のクイックメモを外す（1 = なし）。
       wvous-bl-corner = 4;
@@ -50,6 +50,10 @@
     trackpad = {
       Clicking = true; # タップでクリック
       TrackpadThreeFingerDrag = true;
+      # OmniWM の4本指 swipe（ワークスペース切替）を macOS の Spaces / Mission Control に横取りさせない。
+      TrackpadFourFingerHorizSwipeGesture = 0;
+      TrackpadFourFingerVertSwipeGesture = 0;
+      TrackpadThreeFingerVertSwipeGesture = 0;
     };
 
     screencapture = {
@@ -61,14 +65,10 @@
       ShowDate = 1; # 常に日付を出す
     };
 
-    # AeroSpace の推奨設定。ディスプレイごとに Spaces を分けると、ディスプレイを
-    # またぐウィンドウの扱いが不安定になる。
-    spaces.spans-displays = true;
-
     WindowManager = {
-      # 壁紙のクリックで全ウィンドウを退避させない。AeroSpace の操作中に誤爆する。
+      # 壁紙のクリックで全ウィンドウを退避させない。OmniWM の操作中に誤爆する。
       EnableStandardClickToShowDesktop = false;
-      # ⌥ を押しながらのドラッグで macOS のタイル配置を出さない（AeroSpace と競合）。
+      # ⌥ を押しながらのドラッグで macOS のタイル配置を出さない（OmniWM と競合）。
       EnableTilingOptionAccelerator = false;
     };
 

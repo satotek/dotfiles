@@ -40,7 +40,7 @@ let
 in
 {
   imports = [
-    ../programs/aerospace.nix
+    ../programs/omniwm.nix
     ../programs/karabiner.nix
     ../programs/mpv.nix
     ../programs/neorex.nix
