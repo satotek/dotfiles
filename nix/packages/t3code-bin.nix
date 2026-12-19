@@ -6,22 +6,22 @@
 }:
 
 let
-  version = "0.1.16";
+  version = "0.1.17";
 
   # 上流の install.sh が使う自己完結アーカイブ。Node も pnpm も要らない。
   # 配布されているのはこの 3 プラットフォームだけ（Intel Mac のアセットは無い）。
   archives = {
     x86_64-linux = {
       asset = "linux-x64";
-      hash = "sha256-8bp+86ZAEmz9/9Mo4t28PWNKolEYmInxCyJCpIHUE8o=";
+      hash = "sha256-v09ftCfMxE2YD2eIQlL+vI809ZAqwHc0wcrCsrM/My4=";
     };
     aarch64-linux = {
       asset = "linux-arm64";
-      hash = "sha256-RGY9WCyVB3Tvn7FQc0nZYQLdPnH1tyiojiCs9ntEfAQ=";
+      hash = "sha256-FuPyLcrQoyY9jIkIlhqwhafM38vGmr2UAPJip97w+TE=";
     };
     aarch64-darwin = {
       asset = "darwin-arm64";
-      hash = "sha256-qctVo5yY59E16WbtzMIioIx926I8lQ5nMKPgRe/XFLE=";
+      hash = "sha256-YC/V53UV4w8EyfGwi34upvShzYoytPN10NZp3QMPjOw=";
     };
   };
 

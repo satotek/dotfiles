@@ -5,9 +5,9 @@
   ...
 }:
 let
-  # llm-agents の t3code は 0.1.15 以降 pnpm の lockfile を解決できず 0.1.14 で
-  # 止まっている。上流の自己完結リリースをパッケージ化したものを使い、
-  # macOS の cask と同じ版に揃える。provider は下の binaryPath で明示する。
+  # llm-agents の t3code は 0.1.16 で止まっていて最新に追随できないため、
+  # 上流の自己完結リリースをパッケージ化したものを使い、macOS の cask と
+  # 同じ版に揃える。provider は下の binaryPath で明示する。
   t3code = pkgs.t3code-bin;
 
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
