@@ -2,19 +2,19 @@
   pkgs,
   lib,
   config,
+  hostname ? null,
   ...
 }:
 {
   # SSH 署名をローカルで検証（git log --show-signature / verify-commit）するための
   # 対応表。「メール 公開鍵」の行で、コミッタと署名鍵が一致するかを git が確認する。
-  # 検証はこの Mac で行うので Mac 限定。1 行目は旧 1Password 鍵（過去コミットの検証用）、
-  # 2 行目が現行のローカル鍵。
-  home.file = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-    ".config/git/allowed_signers".text = ''
-      konosuke.s0912@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu/vDcjBdXbzqM6e6V56JX65xkjyK7Z6sDvnfeCTXLU
-      konosuke.s0912@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICyS7MJj0gVRX1wufGso1kcKIbjfkIW/suHnhxfK99i1
-    '';
-  };
+  # 検証はどのホストでも行うので全プラットフォーム共通。1 行目は旧 1Password 鍵
+  # （過去コミットの検証用）、2 行目は Mac のローカル鍵、3 行目は WSL のローカル鍵。
+  home.file.".config/git/allowed_signers".text = ''
+    konosuke.s0912@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu/vDcjBdXbzqM6e6V56JX65xkjyK7Z6sDvnfeCTXLU
+    konosuke.s0912@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICyS7MJj0gVRX1wufGso1kcKIbjfkIW/suHnhxfK99i1
+    konosuke.s0912@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwiyGNGDvPKBOtAeXMdZBjzXIOuEMDMGK6yfb4V8sYU
+  '';
 
   # core.pager と interactive.diffFilter はこの git 連携が設定する。
   # diffFilter は --color-only なので、side-by-side は add -p には効かない。
@@ -124,6 +124,28 @@
               # PATH に依存しないよう ssh-keygen はストアパスで固定する。
               program = "${pkgs.openssh}/bin/ssh-keygen";
               # ローカル検証（--show-signature / verify-commit）用の対応表を指す。
+              allowedSignersFile = "~/.config/git/allowed_signers";
+            };
+          };
+          user.signingKey = "${config.home.homeDirectory}/.ssh/id_ed25519";
+          commit.gpgsign = true;
+          tag.gpgsign = true;
+        }
+      else if hostname == "nosuke-windows" then
+        {
+          # GitHub: push だけ SSH 化する。fetch/clone は HTTPS のままにして、
+          # lazy.nvim など public repo を読むツールが SSH port 22 に依存しないようにする。
+          # private repo は最初から git@github.com:owner/repo.git で clone する。
+          url."git@github.com:".pushInsteadOf = "https://github.com/";
+
+          # WSL: コミット署名は ~/.ssh/id_ed25519（ローカル鍵）で行う。1Password の
+          # SSH エージェント経由だと、無人実行時に承認プロンプトで固まるため、
+          # Mac と同じくローカル鍵で割り切る。公開鍵は GitHub に認証鍵として登録してあり、
+          # 1Password の鍵とは独立に失効できる。
+          gpg = {
+            format = "ssh";
+            ssh = {
+              program = "${pkgs.openssh}/bin/ssh-keygen";
               allowedSignersFile = "~/.config/git/allowed_signers";
             };
           };
