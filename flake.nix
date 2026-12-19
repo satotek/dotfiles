@@ -24,11 +24,6 @@
       flake = false;
     };
 
-    homebrew-nikitabobko-tap = {
-      url = "github:nikitabobko/homebrew-tap";
-      flake = false;
-    };
-
     homebrew-orca-tap = {
       url = "github:stablyai/homebrew-orca";
       flake = false;

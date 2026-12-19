@@ -243,22 +243,6 @@
         "type": "github"
       }
     },
-    "homebrew-nikitabobko-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797339211,
-        "narHash": "sha256-WNphqAbMMUkYnxkI/kSeOn2SONo0MmRiGc7//vDiZ1g=",
-        "owner": "nikitabobko",
-        "repo": "homebrew-tap",
-        "rev": "5fa4e4b787bdfaa9728e9d2c17cc844d4aa07532",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nikitabobko",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "homebrew-orca-tap": {
       "flake": false,
       "locked": {
@@ -523,7 +507,6 @@
         "codex-plugin-cc": "codex-plugin-cc",
         "herdr-skill": "herdr-skill",
         "home-manager": "home-manager",
-        "homebrew-nikitabobko-tap": "homebrew-nikitabobko-tap",
         "homebrew-orca-tap": "homebrew-orca-tap",
         "llm-agents": "llm-agents",
         "modern-web-guidance-skill": "modern-web-guidance-skill",

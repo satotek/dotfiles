@@ -34,7 +34,6 @@ in
     # tap は flake input だけにして、`brew tap` で宣言外の tap が増えないようにする。
     mutableTaps = false;
     taps = {
-      "nikitabobko/homebrew-tap" = inputs.homebrew-nikitabobko-tap;
       "stablyai/homebrew-orca" = inputs.homebrew-orca-tap;
       "nosuke/homebrew-meltype" = meltypeTap;
     };

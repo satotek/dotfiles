@@ -47,8 +47,7 @@ jobs:
             home-manager \
             nix-index-database \
             azure-cli-nix \
-            nix-homebrew \
-            homebrew-nikitabobko-tap
+            nix-homebrew
 
       # 自動マージの安全弁: 更新後の inputs で Linux home 構成が実際にビルドできるか検証。
       - name: Validate (build linux home config)
@@ -63,7 +62,7 @@ jobs:
           body: |
             基盤系 flake input の更新（3日おき・ビルド検証済み）:
             nixpkgs / nix-darwin / home-manager / nix-index-database /
-            azure-cli-nix / nix-homebrew / homebrew-nikitabobko-tap。
+            azure-cli-nix / nix-homebrew。
             Homebrew 系の macOS 動作は、この Linux ビルドでは検証しません。
 
             _このPRは update-flake-stable ワークフローが自動生成し、自動マージされます。_

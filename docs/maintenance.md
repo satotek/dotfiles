@@ -80,12 +80,12 @@ Go 依存を更新する場合は `tools/dotbench/` で `go mod tidy` を実行�
 > [!NOTE]
 > T3 Code サーバーのサービス停止中にクライアント側が自前の managed runtime を起動すると、ポート競合により `ServerAlreadyRunningError` で systemd 側が起動できなくなる。クライアント側のランタイムを停止するか再起動で解消する。
 
-## AeroSpace
+## OmniWM
 
 | コマンド | 用途 |
 |---|---|
-| `aerospace reload-config` | AeroSpace の設定を再読み込みする（`nix-switch` 時にも自動実行） |
-| `aerospace run-callback --for-every-window on-window-detected` | AeroSpace のウィンドウ配置ルールを既存ウィンドウへ再適用する |
+| `omniwmctl ping` | OmniWM の稼働と IPC を確認する |
+| `omniwmctl query workspaces` | ワークスペースとウィンドウ配置を確認する |
 
 ## 世代整理 (GC)
 

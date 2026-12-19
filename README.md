@@ -19,7 +19,7 @@ macOSではシステム設定とホーム環境を一度に適用します。
 - **シェル** — Zsh、fzf-tab、Starship、atuin、fzf、zoxide、direnv
 - **エディターとGit** — Neovim、Git、delta、lazygit
 - **CLI** — bat、eza、fd、ripgrep、yazi、gh、xh など
-- **ターミナル** — Ghostty。macOSではAeroSpace・Karabinerも設定
+- **ターミナル** — Ghostty。macOSではOmniWM・Karabinerも設定
 - **macOSのアプリ** — Homebrewのformula・caskをnix-homebrewで宣言。Xcodeはxcodesで導入
 - **開発ツール** — Go、Rust、Node.js、Bun、pnpm、Python、uv、各種言語サーバー
 - **AIエージェント** — Claude Code、Codex、Cursor CLI、OpenCode、Antigravity CLI、Grok、Herdr、T3 Code
@@ -195,8 +195,7 @@ Nixストアの絶対パスで参照します。
 
 設定の配置方法は用途やアプリケーションの特性に応じて使い分けています。
 
-- **シンボリックリンク（out-of-store symlink）** — リポジトリのファイルを直接参照し、編集を即時反映させます。対象は `.config/nvim`、Karabiner（`karabiner/karabiner.json`）、Nix（`nix.conf`）です。
-- **Nix ストアへの生成** — AeroSpace の設定は `.config/aerospace/aerospace.toml` から `programs.aerospace.settings` として生成します。ライブ symlink ではないため、TOML の変更後は `nix-switch` が必要です（適用時に `aerospace reload-config` が自動実行されます）。
+- **シンボリックリンク（out-of-store symlink）** — リポジトリのファイルを直接参照し、編集を即時反映させます。対象は `.config/nvim`、Karabiner（`karabiner/karabiner.json`）、Nix（`nix.conf`）、OmniWM（`.config/omniwm/settings.luau`）です。
 - **アプリ所有ファイルへのマージ** — アプリが実行時に設定を書き戻すものは、宣言した値だけを実ファイルへマージします。OpenCode（`opencode.jsonc` / `cli.json`）や omp、Grok は共通ヘルパー（`nix/home-manager/lib/merge-config.nix`）を使って activation でマージします。なお、`programs.opencode` は本リポジトリの session variable の配り方と衝突するため使用していません。
 - **Home Manager モジュールによる可変設定** — T3 Code（`programs.t3code`）や Antigravity CLI（`programs.antigravity-cli`）はモジュールの可変設定オプション（`mutableUserSettings` / `mutableSettings`）を使い、アプリ側の実行時状態（trustedWorkspaces 等）を保持しながらマージします。
 
@@ -527,7 +526,7 @@ dotfiles/
 │       ├── lib/
 │       └── data/
 ├── .config/
-│   ├── aerospace/
+│   ├── omniwm/
 │   └── nvim/
 ├── docs/
 ├── secrets/
@@ -542,7 +541,6 @@ dotfiles/
 - [メンテナンス用コマンド](docs/maintenance.md)
 - [Zshのキーバインド](docs/zsh-keybindings.md)
 - [Neovimチートシート](docs/nvim-cheatsheet.md)
-- [AeroSpace](docs/aerospace.md)
 - [VMリモート作業手順](docs/vm-remote-workflow.md)
 - [Determinate Nixからの移行](docs/migrate-from-determinate-nix.md)
 
