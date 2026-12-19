@@ -30,6 +30,11 @@ let
         }
       ];
     };
+    # デフォルトのアカウントが使えない時の保険。同モデルを別アカウントで受ける。
+    fallbackModelSelection = {
+      instanceId = "claudeAgent_claude_work";
+      model = "claude-opus-5-5";
+    };
     # 承認待ちで止まらないよう、新規スレッドは最初から full-access で始める。
     defaultRuntimeMode = "full-access";
 
@@ -118,6 +123,33 @@ in
     package = t3code;
     mutableUserSettings = true;
     userSettings = settings;
+
+    # clientSettings は実ファイルのうち意図したものだけ宣言する。残りは
+    # T3 のデフォルトがそのまま永続化されたものなので宣言せず、将来の
+    # デフォルト変更に追随させる。keybindings.json も同様にデフォルトの
+    # 永続化だけだったため宣言なし。カスタムする場合は差分だけをここに書く
+    # (マージは key+when 単位で宣言側が上書きする)。
+    clientSettings = {
+      notificationMode = "off";
+      inAppNotificationsEnabled = false;
+      confirmQuit = "hold";
+      confirmThreadArchive = false;
+      confirmThreadUnpin = false;
+      panelAnimationDurationMs = 0;
+      diffFilesCollapsed = true;
+      diffIgnoreWhitespace = true;
+      fontSizeInterface = 16;
+      fontSizePrompt = 14;
+      fontSizeCode = 13;
+      fontSizeTerminal = 12;
+      fontFamilyCode = "HackGen Console NF";
+      fontFamilySans = "LINE Seed JP";
+      language = "ja";
+      snapShotEnabled = false;
+      sidebarWorkingShelfEnabled = true;
+      boringSidebarEnabled = true;
+      boringSidebarMultilineRows = true;
+    };
   };
 
   # CLI (`t3`) はシェルの環境を継承するので、ここで止める。
