@@ -36,10 +36,24 @@ let
   # nix-darwin なので、同じコマンドが darwin-rebuild を呼ぶ。有効化の段階だけ
   # nh が sudo で昇格するので、全体を sudo で包まない。
   # macOS の hostname はネットワーク次第で変わるため、設定上の名前を使う。
+  # gh-nix と同じ理由で取得時のレート制限を避ける。未ログインでも switch 自体は続ける。
+  ghToken = ''
+    if token="$(gh auth token 2>/dev/null)"; then
+      export NIX_CONFIG="access-tokens = github.com=$token"$'\n'"''${NIX_CONFIG:-}"
+      unset token
+    fi
+  '';
+
   nixSwitch = pkgs.writeShellApplication {
     name = "nix-switch";
-    runtimeInputs = [ config.programs.nh.package ];
-    text =
+    runtimeInputs = [
+      config.programs.nh.package
+      pkgs.gh
+    ];
+    text = ''
+      ${ghToken}
+    ''
+    + (
       if pkgs.stdenv.hostPlatform.isDarwin then
         ''
           ${nomFlag}
@@ -55,7 +69,8 @@ let
             -b "''${HOME_MANAGER_BACKUP_EXT:-hm-bak}" \
             "''${nom_flag[@]}" "$@"
           ${checkLoginShell}
-        '';
+        ''
+    );
   };
 in
 {
