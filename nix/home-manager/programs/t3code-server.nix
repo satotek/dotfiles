@@ -1,10 +1,15 @@
 {
+  port ? 3773,
+}:
+{
   config,
   ...
 }:
 {
   # 既定の番号にしておくと、デスクトップアプリの SSH 接続や手元のトンネルが
   # 同じ番号を前提にできる。手元でサーバーを動かすときは転送元の番号をずらす。
+  # WSL（mirrored networking）では Windows 側アプリが 3773 を使うため、
+  # `import ./t3code-server.nix { port = 3774; }` とずらす。
   #
   # T3 Connect のトンネルはループバックの origin しか公開しないので、外向きには
   # 待ち受けない。初回だけ `t3 connect` でサインインすると、以後は起動時に
@@ -15,7 +20,7 @@
       "--host"
       "127.0.0.1"
       "--port"
-      "3773"
+      (toString port)
       "--no-browser"
       config.home.homeDirectory
     ];

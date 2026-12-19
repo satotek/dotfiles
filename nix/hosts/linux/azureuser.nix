@@ -22,7 +22,7 @@
     if hostname == "gem-ai" then
       [
         ../../home-manager/programs/orca-server.nix
-        ../../home-manager/programs/t3code-server.nix
+        (import ../../home-manager/programs/t3code-server.nix { })
         ../../home-manager/programs/tailscale.nix
         ../../home-manager/programs/zsh-history-check.nix
         {
