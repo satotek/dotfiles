@@ -34,7 +34,6 @@ in
     # tap は flake input だけにして、`brew tap` で宣言外の tap が増えないようにする。
     mutableTaps = false;
     taps = {
-      "stablyai/homebrew-orca" = inputs.homebrew-orca-tap;
       "nosuke/homebrew-meltype" = meltypeTap;
     };
   };
@@ -66,8 +65,6 @@ in
       "google-gemini" # Google 公式のデスクトップ版。素の gemini は MacPaw の別アプリ
       "grok-bot"
       "handy" # 音声入力（文字起こし）
-      # 素の `orca` cask は Plotly の画像エクスポーターなので tap 名で指定する。
-      "stablyai/orca/orca" # エージェントを worktree ごとに並べて回す IDE
       "t3-code" # エージェントの GUI。gem-ai のサーバーへは T3 Connect でつなぐ
 
       # エディタ・IDE
