@@ -294,20 +294,6 @@ in
         CLAUDE_CODE_SUBAGENT_MODEL = "haiku";
         CLAUDE_CODE_SUBAGENT_MODEL_FORCE = "1";
       };
-      # HerdrへClaude Codeのネイティブsession IDを通知し、Herdr server再起動後の
-      # `claude --resume <id>` による会話復元を可能にする。
-      hooks.SessionStart = [
-        {
-          matcher = "*";
-          hooks = [
-            {
-              type = "command";
-              command = "bash '${homeDir}/.claude/hooks/herdr-agent-state.sh' session";
-              timeout = 10;
-            }
-          ];
-        }
-      ];
       # auto はユーザー設定でしか有効にならない。プロジェクト側に書くと無視される。
       permissions.defaultMode = "auto";
       autoMode = import ../data/claude-auto-mode.nix;

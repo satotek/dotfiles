@@ -50,7 +50,6 @@ jobs:
             anthropic-skills \
             ast-grep-skill \
             codex-plugin-cc \
-            herdr-skill \
             modern-web-guidance-skill \
             yomiyasu-skill \
             vercel-agent-skills \

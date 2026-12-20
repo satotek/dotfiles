@@ -63,13 +63,6 @@
       flake = false;
     };
 
-    # herdr 公式 agent skill (リポジトリ直下の SKILL.md)。
-    # パッケージ本体は llm-agents.nix から入れ、ここでは skill のソースだけを取得する。
-    herdr-skill = {
-      url = "github:ogulcancelik/herdr";
-      flake = false;
-    };
-
     agent-browser = {
       url = "github:vercel-labs/agent-browser";
       flake = false;

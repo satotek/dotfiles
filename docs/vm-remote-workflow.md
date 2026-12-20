@@ -10,7 +10,7 @@ Herdr の運用、SSH 接続共有 (ControlMaster)、および必要な時だけ
 
 ## 1. Herdr
 
-AI エージェント特化のターミナルマルチプレクサ。各ペインのエージェント状態（working / idle / blocked）を可視化し、セッション復元やエージェント連携フックを提供する。
+AI エージェント特化のターミナルマルチプレクサ。各ペインのエージェント状態（working / idle / blocked）を可視化する。
 
 ### パッケージと設定管理
 
@@ -22,9 +22,6 @@ AI エージェント特化のターミナルマルチプレクサ。各ペイ�
 - **macOS GUI クライアント (`herdr-app`)**:
   - `nix/nix-darwin/homebrew.nix` の Cask（`casks = [ "herdr-app" ]`）で導入。
   - キーバインドや mod 設定は `nix/home-manager/programs/herdr-app.nix` で `~/.config/herdr-app/keys.json` に activation でマージ。
-- **Herdr 公式スキル**:
-  - `flake.nix` の `herdr-skill` input から抽出し、`~/.claude/skills/herdr/` および `~/.agents/skills/herdr/` に配置。
-  - `HERDR_ENV=1` ガードがあるため、Herdr パネル外では無害。
 
 ### リモート連携
 

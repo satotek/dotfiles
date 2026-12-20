@@ -176,22 +176,6 @@ in
     prefix_rule(pattern = ["sudo"], decision = "prompt")
   '';
 
-  # HerdrへCodexのネイティブsession IDを通知し、Herdr server再起動後の
-  # `codex resume <id>` による会話復元を可能にする。
-  home.file.".codex/hooks.json".text = builtins.toJSON {
-    hooks.SessionStart = [
-      {
-        hooks = [
-          {
-            type = "command";
-            command = "bash '${homeDir}/.codex/herdr-agent-state.sh' session";
-            timeout = 10;
-          }
-        ];
-      }
-    ];
-  };
-
   # mutableSettings は Nix store を指す symlink を拒否する。以前の世代が作った
   # symlink を実ファイルへ移行してから、モジュールのマージを走らせる。
   home.activation.migrateCodexConfig = lib.mkIf config.programs.codex.mutableSettings (

@@ -8,7 +8,6 @@
     ../programs/codex.nix
     ../programs/cursor-agent.nix
     ../programs/grok.nix
-    ../programs/herdr-agent-integrations.nix
     ../programs/herdr-app.nix
     ../programs/omp.nix
     ../programs/opencode.nix

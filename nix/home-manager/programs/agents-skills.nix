@@ -69,11 +69,6 @@ in
         subdir = "ast-grep/skills";
       };
 
-      herdr = {
-        input = "herdr-skill";
-        subdir = "skills";
-      };
-
       yomiyasu = {
         input = "yomiyasu-skill";
         subdir = "skills";
@@ -184,10 +179,6 @@ in
 
               ${dependencies}
             '';
-        };
-
-        herdr = {
-          from = "herdr";
         };
 
         yomiyasu = {

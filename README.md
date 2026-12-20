@@ -337,8 +337,7 @@ Home Manager適用時に補完キャッシュを無効化するため、新し�
 
 ### Herdr
 
-Herdr本体はNixパッケージとして管理しています。`ai`ロールのホストでは、Home Managerの適用時に
-Claude Code、Codex、Cursor、Grok、OpenCodeのHerdr連携を生成し、セッション復元に必要なフックを設定します。
+Herdr本体はNixパッケージとして管理しています。
 
 Herdrの新規ペインとscratch terminalはHome ManagerのNix製Zshを起動します。
 OS標準ZshとNix製fzf-tabのバイナリモジュール間でglibcの不一致が起きるのを避けるためです。
@@ -379,7 +378,7 @@ Home Managerのパッケージは用途別のプリセットに分け、プリ�
 | `git` | Git、delta、lazygit |
 | `editor` | Neovim、rumdl |
 | `terminal` | Ghostty。macOS だけで読む（`platforms/darwin.nix`） |
-| `agents` | AIエージェント、スキル、MCP、Herdrとの連携 |
+| `agents` | AIエージェント、スキル、MCP、herdr-appとの連携 |
 | `secrets` | SOPS と復号の activation |
 | `cloud` | Azure CLI、Google Cloud SDK |
 | `infra` | tenv、Terraform 言語サーバ、hadolint、lazydocker、psql |
