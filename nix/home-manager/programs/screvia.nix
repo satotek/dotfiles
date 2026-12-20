@@ -45,17 +45,17 @@ in
       lib.hm.dag.entryBetween [ "checkFilesChanged" ] [ "checkAppManagementPermission" ]
         ''
           for hotkey_id in 28 29 30 31 184; do
-            run defaults write com.apple.symbolicHotKeys AppleSymbolicHotKeys -dict-add "$hotkey_id" '<dict><key>enabled</key><false/></dict>'
+            run /usr/bin/defaults write com.apple.symbolicHotKeys AppleSymbolicHotKeys -dict-add "$hotkey_id" '<dict><key>enabled</key><false/></dict>'
           done
           # Screvia 側の global hotkey をシステムと同じ ⌘⇧3〜9 に割り当て直す
           # (KeyboardShortcuts は UserDefaults に JSON 文字列で保存する)。
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureFullScreen -string '{"carbonModifiers":768,"carbonKeyCode":20}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureArea -string '{"carbonModifiers":768,"carbonKeyCode":21}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureWindow -string '{"carbonModifiers":768,"carbonKeyCode":23}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureScroll -string '{"carbonModifiers":768,"carbonKeyCode":22}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureText -string '{"carbonModifiers":768,"carbonKeyCode":26}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_captureLastArea -string '{"carbonModifiers":768,"carbonKeyCode":28}'
-          run defaults write dev.satotek.screvia KeyboardShortcuts_recordScreen -string '{"carbonModifiers":768,"carbonKeyCode":25}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureFullScreen -string '{"carbonModifiers":768,"carbonKeyCode":20}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureArea -string '{"carbonModifiers":768,"carbonKeyCode":21}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureWindow -string '{"carbonModifiers":768,"carbonKeyCode":23}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureScroll -string '{"carbonModifiers":768,"carbonKeyCode":22}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureText -string '{"carbonModifiers":768,"carbonKeyCode":26}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_captureLastArea -string '{"carbonModifiers":768,"carbonKeyCode":28}'
+          run /usr/bin/defaults write dev.satotek.screvia KeyboardShortcuts_recordScreen -string '{"carbonModifiers":768,"carbonKeyCode":25}'
           # 書き込みだけでは現在のセッションの hotkey テーブルが更新されないため再読み込みする。
           run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
         '';
