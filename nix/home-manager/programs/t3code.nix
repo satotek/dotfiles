@@ -64,6 +64,11 @@ let
     # driver が欠けたインスタンスがあると settings.json 全体が読み込まれないので、
     # 必ず書く。displayName も省かない。解決済みのバイナリパスがラベルとして
     # 保存され、UI に /nix/store/... が出たままマージで残る。
+    #
+    # バイナリは原則 T3 の自動検出に任せ、PATH 上の profile の版を使わせる。
+    # /nix/store のパスを書くと switch 時のマージが T3 の書き戻しと競合した
+    # 回は古い版に固定されたまま残るため。名前で引くと誤検出するものだけ、
+    # 版を含まない profile のパスで指す。
     providerInstances =
       lib.mapAttrs
         (
@@ -77,40 +82,32 @@ let
         {
           claudeAgent = {
             displayName = "Claude";
-            config.binaryPath = lib.getExe pkgs.llm-agents.claude-code;
           };
           # 仕事用アカウント。ID は設定画面が生成したものに合わせる。
           claudeAgent_claude_work = {
             driver = "claudeAgent";
             displayName = "Claude Work";
-            config = {
-              binaryPath = lib.getExe pkgs.llm-agents.claude-code;
-              homePath = "${config.home.homeDirectory}/.claude_work";
-            };
+            config.homePath = "${config.home.homeDirectory}/.claude_work";
           };
           codex = {
             displayName = "Codex";
-            config.binaryPath = lib.getExe pkgs.llm-agents.codex;
           };
-          # grok の agent と名前が衝突するので、cursor-agent をパスで指定する。
+          # PATH の agent は grok の launcher なので、cursor-agent をパスで指定する。
           cursor = {
             displayName = "Cursor";
-            config.binaryPath = lib.getExe pkgs.llm-agents.cursor-agent;
+            config.binaryPath = "${config.home.profileDirectory}/bin/cursor-agent";
           };
           grok = {
             displayName = "Grok";
-            config.binaryPath = lib.getExe pkgs.llm-agents.grok;
           };
           opencode = {
             displayName = "OpenCode";
-            config.binaryPath = "${pkgs.llm-agents.opencode2}/bin/opencode2";
           };
-          # T3 の自動検出は ~/.t3/tools に managed ランタイムを落とすが、
-          # バージョンを llm-agents で揃え、PATH の自己更新版に負けないよう
-          # Nix 管理の agy を固定する。
+          # T3 の自動検出は ~/.t3/tools に managed ランタイムを落とすので、
+          # llm-agents で揃えた Nix 管理の agy を指す。
           antigravity = {
             displayName = "Antigravity";
-            config.binaryPath = lib.getExe pkgs.llm-agents.antigravity-cli;
+            config.binaryPath = "${config.home.profileDirectory}/bin/agy";
           };
         };
   };
