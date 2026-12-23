@@ -1,3 +1,8 @@
+#f45873b3-b655-43a6-b217-97c00aa0db58 PowerToys CommandNotFound module
+
+Import-Module -Name Microsoft.WinGet.CommandNotFound
+#f45873b3-b655-43a6-b217-97c00aa0db58
+
 # PowerShell 7 の既定プロファイル。Linux/macOS の zsh 設定に近い操作感に揃える。
 # 仕事用 PC だけの設定（PATH、curl の回避策、VM 用の関数など）は、
 # 同じフォルダの profile.work.ps1 に書く。work を選んだ PC にだけ配られる。
@@ -132,3 +137,7 @@ $__it_si = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\s
 if (Test-Path -LiteralPath $__it_si) { . $__it_si }
 Remove-Variable __it_si -ErrorAction SilentlyContinue
 # <<< intelligent-terminal shell-integration <<<
+
+if ($env:SSH_AUTH_SOCK -like "*wezterm*") {
+    Remove-Item Env:SSH_AUTH_SOCK -ErrorAction SilentlyContinue
+}
