@@ -21,16 +21,7 @@ Set-Alias -Name lg  -Value lazygit
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 
-# yazi は Windows に file(1) が無いため、Git for Windows 同梱のものを使う。
-# 既に YAZI_FILE_ONE が設定されている PC では、そちらを尊重する。
-$git = Get-Command git -ErrorAction SilentlyContinue
-if (-not $env:YAZI_FILE_ONE -and $git) {
-    $gitFile = Join-Path (Split-Path $git.Source -Parent) '..\usr\bin\file.exe'
-    if (Test-Path -LiteralPath $gitFile) {
-        $env:YAZI_FILE_ONE = (Resolve-Path -LiteralPath $gitFile).Path
-    }
-}
-Remove-Variable git -ErrorAction SilentlyContinue
+# yazi 用の YAZI_FILE_ONE 解決は末尾の OnIdle 遅延処理で行う (起動を速くするため)。
 
 # -------------------------------
 # PSReadLine / Completion
@@ -98,7 +89,7 @@ if ($isInteractiveConsole -and (Get-Command Set-PSReadLineOption -ErrorAction Si
         Set-PSReadLineOption -PredictionViewStyle ListView -ErrorAction SilentlyContinue
     }
 
-    # CompletionPredictor は初回プロンプト時に読み込む (末尾の遅延読み込み参照)。
+    # CompletionPredictor は末尾の OnIdle 遅延読み込みで入れる。
     $global:__completionPredictorWanted = $true
 
     $psfAvailable = $false
@@ -169,21 +160,24 @@ if (Test-Path -LiteralPath $__it_si) { . $__it_si }
 Remove-Variable __it_si -ErrorAction SilentlyContinue
 # <<< intelligent-terminal shell-integration <<<
 
-# WinGet.CommandNotFound と CompletionPredictor は初回プロンプト時に読み込む (起動時間短縮)。
-if (-not $global:__winGetCommandNotFoundLoaded) {
-    $global:__promptBeforeLazyCommandNotFound = $function:prompt
-    function prompt {
-        if (-not $global:__winGetCommandNotFoundLoaded) {
-            $global:__winGetCommandNotFoundLoaded = $true
-            Import-Module Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
-        }
-        if ($global:__completionPredictorWanted -and -not $global:__completionPredictorLoaded) {
-            $global:__completionPredictorLoaded = $true
-            Import-Module CompletionPredictor -ErrorAction SilentlyContinue
-        }
-        & $global:__promptBeforeLazyCommandNotFound
+# WinGet.CommandNotFound の読み込みと yazi 用の YAZI_FILE_ONE 解決は、
+# 初回プロンプト表示後のアイドル時 (300ms 無入力) に1回だけ行う。
+Register-EngineEvent -SourceIdentifier PowerShell.OnIdle -MaxTriggerCount 1 -SupportEvent -Action {
+    $global:__winGetCommandNotFoundLoaded = $true
+    Import-Module Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
+    if ($global:__completionPredictorWanted) {
+        Import-Module CompletionPredictor -ErrorAction SilentlyContinue
     }
-}
+    if (-not $env:YAZI_FILE_ONE) {
+        $gitCmd = Get-Command git -ErrorAction SilentlyContinue
+        if ($gitCmd) {
+            $gitFile = Join-Path (Split-Path $gitCmd.Source -Parent) '..\usr\bin\file.exe'
+            if (Test-Path -LiteralPath $gitFile) {
+                $env:YAZI_FILE_ONE = (Resolve-Path -LiteralPath $gitFile).Path
+            }
+        }
+    }
+} | Out-Null
 
 if ($env:SSH_AUTH_SOCK -like "*wezterm*") {
     Remove-Item Env:SSH_AUTH_SOCK -ErrorAction SilentlyContinue
