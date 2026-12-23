@@ -15,4 +15,5 @@ Documents/PowerShell/profile.work.ps1
 .claude
 .codex
 .config/opencode
+install-cua-driver.ps1
 {{ end }}

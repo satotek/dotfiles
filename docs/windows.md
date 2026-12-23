@@ -63,7 +63,7 @@ lazygitは0.64以降が必要。それより古いと`git.diffRenderers`が無�
 | `personal`（既定） | 共通の設定に加えて、AIエージェント関連 |
 | `work` | 共通の設定に加えて、`profile.work.ps1` |
 
-AIエージェント関連は、Claude Code・Codex・OpenCodeの設定とスキルを指す。
+AIエージェント関連は、Claude Code・Codex・OpenCodeの設定とスキル、Cua Driver本体を指す。
 対象は`windows/.chezmoiignore`で決めているので、AI関連のファイルを足したらここも確認する。
 
 `profile.work.ps1`は共通のプロファイルの後に読まれるので、エイリアスなども上書きできる。
