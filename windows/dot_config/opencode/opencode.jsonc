@@ -1,24 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   // Windows版スナップショット (Nix側 opencode.nix の生成結果が元)。
-  // - chrome-devtools-mcp の Nix ストア絶対パスを npx 実行に置換。
+  // - chrome-devtools は MCP に登録しない。作業フォルダごとに常駐してメモリを使うため、
+  //   skills/chrome-devtools-cli から必要なときだけ CLI で起動する。
   // - provider の apiKey は {file:...secrets} を使わず、opencode auth login の credential を使う。
   "lsp": true,
-  "mcp": {
-    "servers": {
-      "chrome-devtools": {
-        "command": [
-          "npx",
-          "-y",
-          "chrome-devtools-mcp@1.11.0",
-          "--headless=true",
-          "--isolated=true",
-          "--no-usage-statistics",
-          "--no-performance-crux"
-        ],
-        "type": "local"
-      }
-    }
-  },
   "update": "disable"
 }
