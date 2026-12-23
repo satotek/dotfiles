@@ -8,3 +8,11 @@
 {{ if ne (get . "profile") "work" }}
 Documents/PowerShell/profile.work.ps1
 {{ end }}
+
+# AI エージェント関連は個人用 PC にだけ配る。
+{{ if eq (get . "profile") "work" }}
+.agents
+.claude
+.codex
+.config/opencode
+{{ end }}

@@ -60,13 +60,17 @@ lazygitは0.64以降が必要。それより古いと`git.diffRenderers`が無�
 
 | プロファイル | 配るもの |
 |---|---|
-| `personal`（既定） | 共通の設定だけ |
+| `personal`（既定） | 共通の設定に加えて、AIエージェント関連 |
 | `work` | 共通の設定に加えて、`profile.work.ps1` |
+
+AIエージェント関連は、Claude Code・Codex・OpenCodeの設定とスキルを指す。
+対象は`windows/.chezmoiignore`で決めているので、AI関連のファイルを足したらここも確認する。
 
 `profile.work.ps1`は共通のプロファイルの後に読まれるので、エイリアスなども上書きできる。
 中身は共有のファイルなので、変更すると`work`のPC全部に`chezmoi apply`で届く。
 プロファイルを変えたいときは`chezmoi init`をやり直す。`work`から`personal`に変えても、
-配布済みの`profile.work.ps1`は消えないので、手で削除する。
+配布済みの`profile.work.ps1`は消えないので、手で削除する。`personal`から`work`に変えたときの
+AIエージェント関連も同じ。
 
 ### 1台だけの設定
 
