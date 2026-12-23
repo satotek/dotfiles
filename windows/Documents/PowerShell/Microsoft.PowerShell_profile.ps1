@@ -98,11 +98,14 @@ if ($isInteractiveConsole -and (Get-Command Set-PSReadLineOption -ErrorAction Si
         Set-PSReadLineOption -PredictionViewStyle ListView -ErrorAction SilentlyContinue
     }
 
-    if (Get-Module -ListAvailable -Name CompletionPredictor) {
-        Import-Module CompletionPredictor -ErrorAction SilentlyContinue
-    }
+    # CompletionPredictor は初回プロンプト時に読み込む (末尾の遅延読み込み参照)。
+    $global:__completionPredictorWanted = $true
 
-    if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable -Name PSFzf)) {
+    $psfAvailable = $false
+    foreach ($modulePath in ($env:PSModulePath -split ';')) {
+        if (Test-Path -LiteralPath (Join-Path $modulePath 'PSFzf')) { $psfAvailable = $true; break }
+    }
+    if ((Get-Command fzf -ErrorAction SilentlyContinue) -and $psfAvailable) {
         # PSFzf は初回キー使用時に読み込む (起動時間短縮)。読み込み後は PSFzf 自身のハンドラに置き換わる。
         function __InvokePSFzfLazy {
             param([string]$Function)
@@ -119,6 +122,7 @@ if ($isInteractiveConsole -and (Get-Command Set-PSReadLineOption -ErrorAction Si
         Set-PSReadLineKeyHandler -Key 'Ctrl+r' -ScriptBlock { __InvokePSFzfLazy -Function 'Invoke-FzfPsReadlineHandlerHistory' }
         Set-PSReadLineKeyHandler -Key 'Alt+c' -ScriptBlock { __InvokePSFzfLazy -Function 'Invoke-FzfPsReadlineHandlerSetLocation' }
     }
+    Remove-Variable psfAvailable -ErrorAction SilentlyContinue
 }
 
 # 仕事用プロファイル。共通設定の後に読むので、ここで上書きできる。
@@ -127,8 +131,17 @@ if (Test-Path -LiteralPath $workProfile) { . $workProfile }
 Remove-Variable workProfile -ErrorAction SilentlyContinue
 
 # プロンプトは最後に差し替える。他の初期化がプロンプトを上書きしても starship を優先する。
-if (Get-Command starship -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& starship init powershell)
+# init スクリプトはバイナリ更新時のみ作り直してキャッシュし、毎回の起動でプロセスを起こさない。
+$starshipCmd = Get-Command starship -ErrorAction SilentlyContinue
+if ($starshipCmd) {
+    $starshipCacheDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'PowerShell\init-cache'
+    $starshipCache = Join-Path $starshipCacheDir ("starship-" + (Get-Item -LiteralPath $starshipCmd.Source).LastWriteTimeUtc.Ticks + '.ps1')
+    if (-not (Test-Path -LiteralPath $starshipCache)) {
+        New-Item -ItemType Directory -Path $starshipCacheDir -Force | Out-Null
+        (& starship init powershell) | Out-File -LiteralPath $starshipCache -Encoding utf8
+    }
+    . $starshipCache
+    Remove-Variable starshipCmd, starshipCacheDir, starshipCache -ErrorAction SilentlyContinue
 }
 
 # zoxide は prompt 関数を包んでディレクトリの移動を記録する。starship の prompt に
@@ -146,13 +159,17 @@ if (Test-Path -LiteralPath $__it_si) { . $__it_si }
 Remove-Variable __it_si -ErrorAction SilentlyContinue
 # <<< intelligent-terminal shell-integration <<<
 
-# WinGet.CommandNotFound は初回プロンプト時に読み込む (起動時間短縮)。
+# WinGet.CommandNotFound と CompletionPredictor は初回プロンプト時に読み込む (起動時間短縮)。
 if (-not $global:__winGetCommandNotFoundLoaded) {
     $global:__promptBeforeLazyCommandNotFound = $function:prompt
     function prompt {
         if (-not $global:__winGetCommandNotFoundLoaded) {
             $global:__winGetCommandNotFoundLoaded = $true
             Import-Module Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
+        }
+        if ($global:__completionPredictorWanted -and -not $global:__completionPredictorLoaded) {
+            $global:__completionPredictorLoaded = $true
+            Import-Module CompletionPredictor -ErrorAction SilentlyContinue
         }
         & $global:__promptBeforeLazyCommandNotFound
     }
