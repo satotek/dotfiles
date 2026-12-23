@@ -131,17 +131,27 @@ if (Test-Path -LiteralPath $workProfile) { . $workProfile }
 Remove-Variable workProfile -ErrorAction SilentlyContinue
 
 # プロンプトは最後に差し替える。他の初期化がプロンプトを上書きしても starship を優先する。
-# init スクリプトはバイナリ更新時のみ作り直してキャッシュし、毎回の起動でプロセスを起こさない。
+# init は2段階構成で、短いスタブが --print-full-init を呼ぶ。キャッシュするのは完全版の出力で、
+# バイナリの更新時刻をキーにして更新時のみ作り直す。
 $starshipCmd = Get-Command starship -ErrorAction SilentlyContinue
 if ($starshipCmd) {
     $starshipCacheDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'PowerShell\init-cache'
-    $starshipCache = Join-Path $starshipCacheDir ("starship-" + (Get-Item -LiteralPath $starshipCmd.Source).LastWriteTimeUtc.Ticks + '.ps1')
+    $starshipCache = Join-Path $starshipCacheDir ("starship-full-" + (Get-Item -LiteralPath $starshipCmd.Source).LastWriteTimeUtc.Ticks + '.ps1')
     if (-not (Test-Path -LiteralPath $starshipCache)) {
         New-Item -ItemType Directory -Path $starshipCacheDir -Force | Out-Null
-        (& starship init powershell) | Out-File -LiteralPath $starshipCache -Encoding utf8
+        $starshipCacheTmp = "$starshipCache.tmp$PID"
+        (& starship init powershell --print-full-init) | Out-File -LiteralPath $starshipCacheTmp -Encoding utf8
+        try {
+            Move-Item -LiteralPath $starshipCacheTmp -Destination $starshipCache -Force -ErrorAction Stop
+        } catch {
+            if (Test-Path -LiteralPath $starshipCache) { Remove-Item -LiteralPath $starshipCacheTmp -ErrorAction SilentlyContinue }
+        }
+        Get-ChildItem -LiteralPath $starshipCacheDir -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^starship-\d+\.ps1$' } |
+            Remove-Item -Force -ErrorAction SilentlyContinue
     }
     . $starshipCache
-    Remove-Variable starshipCmd, starshipCacheDir, starshipCache -ErrorAction SilentlyContinue
+    Remove-Variable starshipCmd, starshipCacheDir, starshipCache, starshipCacheTmp -ErrorAction SilentlyContinue
 }
 
 # zoxide は prompt 関数を包んでディレクトリの移動を記録する。starship の prompt に
