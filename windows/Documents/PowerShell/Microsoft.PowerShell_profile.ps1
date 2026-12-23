@@ -1,6 +1,7 @@
 #f45873b3-b655-43a6-b217-97c00aa0db58 PowerToys CommandNotFound module
 
-Import-Module -Name Microsoft.WinGet.CommandNotFound
+# 起動を速くするため、実際のインポートは初回プロンプト時に遅らせる (末尾参照)。
+$global:__winGetCommandNotFoundLoaded = $false
 #f45873b3-b655-43a6-b217-97c00aa0db58
 
 # PowerShell 7 の既定プロファイル。Linux/macOS の zsh 設定に近い操作感に揃える。
@@ -102,14 +103,21 @@ if ($isInteractiveConsole -and (Get-Command Set-PSReadLineOption -ErrorAction Si
     }
 
     if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable -Name PSFzf)) {
-        Import-Module PSFzf -ErrorAction SilentlyContinue
-
-        if (Get-Command Set-PsFzfOption -ErrorAction SilentlyContinue) {
-            Set-PsFzfOption `
-                -PSReadlineChordProvider 'Ctrl+t' `
-                -PSReadlineChordReverseHistory 'Ctrl+r' `
-                -PSReadlineChordSetLocation 'Alt+c'
+        # PSFzf は初回キー使用時に読み込む (起動時間短縮)。読み込み後は PSFzf 自身のハンドラに置き換わる。
+        function __InvokePSFzfLazy {
+            param([string]$Function)
+            Import-Module PSFzf -ErrorAction SilentlyContinue
+            if (Get-Command Set-PsFzfOption -ErrorAction SilentlyContinue) {
+                Set-PsFzfOption `
+                    -PSReadlineChordProvider 'Ctrl+t' `
+                    -PSReadlineChordReverseHistory 'Ctrl+r' `
+                    -PSReadlineChordSetLocation 'Alt+c'
+            }
+            & $Function
         }
+        Set-PSReadLineKeyHandler -Key 'Ctrl+t' -ScriptBlock { __InvokePSFzfLazy -Function 'Invoke-FzfPsReadlineHandlerProvider' }
+        Set-PSReadLineKeyHandler -Key 'Ctrl+r' -ScriptBlock { __InvokePSFzfLazy -Function 'Invoke-FzfPsReadlineHandlerHistory' }
+        Set-PSReadLineKeyHandler -Key 'Alt+c' -ScriptBlock { __InvokePSFzfLazy -Function 'Invoke-FzfPsReadlineHandlerSetLocation' }
     }
 }
 
@@ -137,6 +145,18 @@ $__it_si = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\s
 if (Test-Path -LiteralPath $__it_si) { . $__it_si }
 Remove-Variable __it_si -ErrorAction SilentlyContinue
 # <<< intelligent-terminal shell-integration <<<
+
+# WinGet.CommandNotFound は初回プロンプト時に読み込む (起動時間短縮)。
+if (-not $global:__winGetCommandNotFoundLoaded) {
+    $global:__promptBeforeLazyCommandNotFound = $function:prompt
+    function prompt {
+        if (-not $global:__winGetCommandNotFoundLoaded) {
+            $global:__winGetCommandNotFoundLoaded = $true
+            Import-Module Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
+        }
+        & $global:__promptBeforeLazyCommandNotFound
+    }
+}
 
 if ($env:SSH_AUTH_SOCK -like "*wezterm*") {
     Remove-Item Env:SSH_AUTH_SOCK -ErrorAction SilentlyContinue
