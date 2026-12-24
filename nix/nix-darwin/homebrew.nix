@@ -69,6 +69,7 @@ in
       # AI
       "chatgpt"
       "claude"
+      "claude-duet"
       "google-gemini" # Google 公式のデスクトップ版。素の gemini は MacPaw の別アプリ
       "grok-bot"
       "handy" # 音声入力（文字起こし）
