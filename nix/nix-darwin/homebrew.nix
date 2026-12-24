@@ -76,7 +76,7 @@ in
 
       # エディタ・IDE
       "android-studio"
-      "cursor"
+      "grok-build-app" # Grok Build（旧 Cursor。cask の cursor は改名済み）
       "visual-studio-code@insiders"
       "zed"
 
