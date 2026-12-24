@@ -22,7 +22,7 @@ macOSではシステム設定とホーム環境を一度に適用します。
 - **ターミナル** — Ghostty。macOSではOmniWM・Karabinerも設定
 - **macOSのアプリ** — Homebrewのformula・caskをnix-homebrewで宣言。Xcodeはxcodesで導入
 - **開発ツール** — Go、Rust、Node.js、Bun、pnpm、Python、uv、各種言語サーバー
-- **AIエージェント** — Claude Code、Codex、Cursor CLI、OpenCode、Antigravity CLI、Grok、Herdr、T3 Code
+- **AIエージェント** — Claude Code、Codex、OpenCode、Antigravity CLI、Grok、Herdr、T3 Code
 - **共通基盤** — エージェント向けルール・スキル・MCP設定、sopsによる機密情報の管理
 
 導入するツールはホストごとのプリセットで選択します。

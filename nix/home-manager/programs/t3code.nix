@@ -92,11 +92,6 @@ let
           codex = {
             displayName = "Codex";
           };
-          # PATH の agent は grok の launcher なので、cursor-agent をパスで指定する。
-          cursor = {
-            displayName = "Cursor";
-            config.binaryPath = "${config.home.profileDirectory}/bin/cursor-agent";
-          };
           grok = {
             displayName = "Grok";
           };
