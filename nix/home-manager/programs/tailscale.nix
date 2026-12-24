@@ -13,11 +13,26 @@ let
   '';
 
   # T3 Code は loopback にしか listen しないので、tailnet へは Serve で出す。
-  # 443 は sshd が使っているため専用ポートにする。設定は tailscaled 側にも残るが、
-  # VM を作り直すと消えるので、起動のたびに入れ直す。
+  # WebUI はルートの静的配信で、backend の HTTP/WS は /api・/ws (+/ws/voice)・
+  # /mcp/up に集約される。そのためルートは公開せず、その3系統だけをマウントとして
+  # 出す。ブラウザの WebUI は tailnet から開けないが、デスクトップ
+  # アプリなどの backend クライアントはそのまま使える。新規 backend 経路が
+  # 増えたらここに足すこと。
+  # 443 の既存 Serve（旧 `t3 up` 由来の残留で root 公開だった）も同じマウントに
+  # 付け直して HM 管理下に寄せる。loopback の sshd:443 とは tailscale0 上の
+  # 別 listen なので競合しない。設定は tailscaled 側にも残るが VM を作り直すと
+  # 消えるので、起動のたびに入れ直す。
   serveT3 = pkgs.writeShellScript "tailscale-serve-t3" ''
+    apply_port() {
+      local port=$1
+      local mount
+      ${tailscaleCli}/bin/tailscale serve --https="$port" off >/dev/null 2>&1 || true
+      for mount in api ws mcp/up; do
+        ${tailscaleCli}/bin/tailscale serve --bg --https="$port" --set-path="/$mount" "http://127.0.0.1:3773/$mount" || return 1
+      done
+    }
     for _ in 1 2 3 4 5; do
-      if ${tailscaleCli}/bin/tailscale serve --bg --https=7443 3773; then
+      if apply_port 443 && apply_port 7443; then
         exit 0
       fi
       sleep 2
@@ -30,7 +45,7 @@ in
 
   systemd.user.services.tailscale-serve-t3 = {
     Unit = {
-      Description = "Expose T3 Code on the tailnet via Tailscale Serve";
+      Description = "Expose T3 Code backend (/api, /ws, /mcp/up) on the tailnet via Tailscale Serve";
       After = [ "tailscaled.service" ];
       Wants = [ "tailscaled.service" ];
     };
