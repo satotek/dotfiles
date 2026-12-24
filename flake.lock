@@ -390,11 +390,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797984630,
-        "narHash": "sha256-uX4oCGNG/G8bWZJmu6+lqUm6YkzBrc9cO/fUhv4ynf4=",
+        "lastModified": 1798100756,
+        "narHash": "sha256-S1WoJhG8Y4eAFGJJiWSXHxQ/5l46vlKNprg/gEvGAxY=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "bb6f430c262539e5f9761e856ca232c498fdfc08",
+        "rev": "c65f6be5dc7addc84d89c3309396a8f73f51b056",
         "type": "github"
       },
       "original": {
@@ -854,11 +854,11 @@
     "vercel-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797926762,
-        "narHash": "sha256-fQuCFg99ad0lXPYtwUW8mtLqEOwJk3AzcC83uXc89nw=",
+        "lastModified": 1798007125,
+        "narHash": "sha256-KCy9dgiBi7Bi0sVlEYSzTZhrKg3Ign34QrLUkM1PJZs=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+        "rev": "cf40f6eb937e8ec9212250622e95d59b276f6802",
         "type": "github"
       },
       "original": {
@@ -870,11 +870,11 @@
     "yomiyasu-skill": {
       "flake": false,
       "locked": {
-        "lastModified": 1797696712,
-        "narHash": "sha256-1CZSVUbrvraAUtgPDS9ktlnRURjyV3xz4aVUeyThLzE=",
+        "lastModified": 1798103049,
+        "narHash": "sha256-RNbLO2VyUcyQzkf0ChoDwfh18RLmuwTGdKkv30ESTeA=",
         "owner": "nanaism",
         "repo": "yomiyasu",
-        "rev": "d0cb703cbca12320bbd800bd7a3ec3fd35a03288",
+        "rev": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
         "type": "github"
       },
       "original": {
