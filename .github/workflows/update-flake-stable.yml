@@ -6,7 +6,7 @@ name: 'Bot: Update stable inputs'
 on:
   schedule:
     # AI 側と同時に flake.lock を書き換えないよう 30 分ずらす。
-    - cron: '47 23 */3 * *' # 3日おき 23:47 UTC（= 翌 08:47 JST）。月境界で間隔は多少変動。
+    - cron: '47 21 */3 * *' # 3日おき 21:47 UTC（= 翌 06:47 JST）。月境界で間隔は多少変動。
   workflow_dispatch: {}
 
 permissions:
