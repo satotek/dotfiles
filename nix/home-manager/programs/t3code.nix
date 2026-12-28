@@ -5,10 +5,18 @@
   ...
 }:
 let
-  # llm-agents の t3code は 0.1.16 で止まっていて最新に追随できないため、
-  # 上流の自己完結リリースをパッケージ化したものを使い、macOS の cask と
-  # 同じ版に揃える。provider は下の binaryPath で明示する。
-  t3code = pkgs.t3code-bin;
+  # llm-agents の t3code は 0.1.15 以降の pnpm lockfile 解決で止まっていたが
+  # 0.1.18 で解消したため戻す。更新は AI bot の追従に乗る。
+  # ラッパーは provider を PATH 先頭に差す。claude/codex/grok は profile と
+  # 同じ llm-agents 版なので結果は変わらないが、opencode は v2 を opencode 名で
+  # 出す profile 側のリンクをshadowしないよう外す。
+  t3code = pkgs.llm-agents.t3code.override {
+    providerPackages = with pkgs.llm-agents; [
+      claude-code
+      codex
+      grok
+    ];
+  };
 
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
