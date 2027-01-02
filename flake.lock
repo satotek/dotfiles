@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795905462,
-        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+        "lastModified": 1798834967,
+        "narHash": "sha256-/g3jb6xPOoU+oE6HDV1sHfVyLttkEdlLn3MPCEw3TEc=",
         "owner": "Kyure-A",
         "repo": "agent-skills-nix",
-        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+        "rev": "4da1f3cdb9ac0baffbd24d811c6ae9a717793832",
         "type": "github"
       },
       "original": {
@@ -390,11 +390,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798762010,
-        "narHash": "sha256-OQMgEUNJKPKnT+mIf0b8TitoZWgS8ltZ1/70o5jRW+c=",
+        "lastModified": 1798852313,
+        "narHash": "sha256-7sCZAyYnqIVAkIx/MSfJDOewYxaPZpYCM6AcNfOxUDE=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "234617d48f0f1a19146fff5b8a5e9381b1c6839d",
+        "rev": "9b1e1feb8395e17f4e0acedb60d4ace7e5db21ca",
         "type": "github"
       },
       "original": {
